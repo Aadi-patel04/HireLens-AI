@@ -1,0 +1,39 @@
+@use "./style/button.scss";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.16), transparent 38%),
+        linear-gradient(180deg, #5f5a67 0%, #4e4a55 100%);
+    color: #1f1f27;
+}
+
+a {
+    color: #615b5b;
+    text-decoration: none;
+    transition: color 0.15s ease, text-decoration 0.15s ease, opacity 0.15s ease;
+
+    &:hover {
+        color: #3f3737;
+        text-decoration: underline;
+        opacity: 0.95;
+    }
+
+    &:focus {
+        outline: 2px solid rgba(97, 91, 91, 0.12);
+        outline-offset: 3px;
+    }
+}
