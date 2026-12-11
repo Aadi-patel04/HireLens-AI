@@ -3,8 +3,10 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken')
 const BlacklistToken = require('../models/blacklist.model');
 
+
+// Register a new user Controller--->
 async function userRegisterController(req, res) {
-    const { username,email, password } = req.body;
+    const { username, email, password } = req.body;
 
     if (!username || !email || !password) {
         return res.status(400).json({ message: 'All fields are required' });
@@ -14,9 +16,9 @@ async function userRegisterController(req, res) {
         $or: [{ username }, { email }],
     })
 
-    if(isUserAlreadyExsist){
+    if (isUserAlreadyExsist) {
         return res.status(400).json({
-            message:"user already exsist"
+            message: "user already exsist"
         })
     }
 
@@ -28,100 +30,104 @@ async function userRegisterController(req, res) {
         password: hash,
     });
 
-   const token = jwt.sign(
-    { id: user._id },
-     process.env.JWT_SECRET,
-     { expiresIn: '1d' }
-   );
+    const token = jwt.sign(
+        { id: user._id },
+        process.env.JWT_SECRET,
+        { expiresIn: '1d' }
+    );
 
-   res.cookie("token",token)
+    res.cookie("token", token)
 
-   res.status(201).json({
-    message:"user registerd successfully",
-    user:{
-        username:user.username,
-        email:user.email,
-        id:user._id
-    }
-   })
+    res.status(201).json({
+        message: "user registerd successfully",
+        user: {
+            username: user.username,
+            email: user.email,
+            id: user._id
+        }
+    })
 }
 
-async function userLoginController(req,res){
-    const {email,password} = req.body;
+// Login a user Controller--->
+async function userLoginController(req, res) {
+    const { email, password } = req.body;
 
-    if(!email || !password){
+    if (!email || !password) {
         return res.status(400).json({
-            message:"all fields are required"
+            message: "all fields are required"
         })
     }
 
-    const user = await userModel.findOne({email}).select("+password");
+    const user = await userModel.findOne({ email }).select("+password");
 
-    if(!user){
+    if (!user) {
         return res.status(400).json({
-            message:"user not found"
+            message: "user not found"
         })
     }
 
-    const isPasswordValid = await bcrypt.compare(password,user.password);
+    const isPasswordValid = await bcrypt.compare(password, user.password);
 
-    if(!isPasswordValid){
+    if (!isPasswordValid) {
         return res.status(400).json({
-            message:"invalid credentials"
+            message: "invalid credentials"
         })
-    }   
+    }
 
     const token = jwt.sign(
         { id: user._id },
-         process.env.JWT_SECRET,
-         { expiresIn: '1d' }
-       );   
+        process.env.JWT_SECRET,
+        { expiresIn: '1d' }
+    );
 
-       res.cookie("token",token)
+    res.cookie("token", token)
 
-       res.status(200).json({
-        message:"user logged in successfully",
-        user:{
-            username:user.username,
-            email:user.email,
-            id:user._id
+    res.status(200).json({
+        message: "user logged in successfully",
+        user: {
+            username: user.username,
+            email: user.email,
+            id: user._id
         }
-       })
+    })
 
 
 }
 
-async function userLogoutController(req,res){
+// Logout a user Controller--->
+async function userLogoutController(req, res) {
 
     const token = req.cookies.token;
 
-    if(!token){
+    if (!token) {
         return res.status(400).json({
-            message:"token not found"
+            message: "token not found"
         })
     }
 
-    if(token){
-        await BlacklistToken.create({token});   
+    if (token) {
+        await BlacklistToken.create({ token });
     }
 
     res.clearCookie("token");
 
     res.status(200).json({
-        message:"user logged out successfully"
+        message: "user logged out successfully"
     })
 }
 
-async function getMeController(req,res){
+// Get current user Controller--->
+async function getMeController(req, res) {
     const userId = req.user.id;
     const user = await userModel.findById(userId).select("-password");
-    res.status(200).json({ 
-        message:"user fetched successfully",
-        user:{
-            username:user.username,
-            email:user.email,
-            id:user._id
-        } });
+    res.status(200).json({
+        message: "user fetched successfully",
+        user: {
+            username: user.username,
+            email: user.email,
+            id: user._id
+        }
+    });
 }
 
 module.exports = {
