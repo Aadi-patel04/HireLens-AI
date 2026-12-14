@@ -12,30 +12,50 @@ export const useAuth = () => {
 
         setLoading(true);
 
-        const data = await login(email, password)
+        try {
+            console.log("Attempting to login with email:", email);
+            const data = await login(email, password)
 
-        setUser(data.user);
-        setLoading(false);
+            setUser(data.user);
+        }
+        catch (error) {
+            console.error("Error during login:", error);
+        }
+        finally {
+            setLoading(false);
+        }
+
     };
 
     const handleRegister = async (username, email, password) => {
+        try {
+            console.log("Attempting to register with username:", username, "email:", email);
+            const data = await register(username, email, password);
 
-        setLoading(true);
-
-        const data = await register(username, email, password);
-
-        setUser(data.user);
-        setLoading(false);
+            setUser(data.user);
+        }
+        catch (error) {
+            console.error("Error during register:", error);
+        }
+        finally {
+            setLoading(false);
+        }
     };
 
     const handleLogout = async () => {
 
-        setLoading(true);
+        try {
+            console.log("Attempting to logout");
+            const data = await logout();
 
-        const data = await logout();
-
-        setUser(null);
-        setLoading(false);
+            setUser(null);
+        }
+        catch (error) {
+            console.error("Error during login:", error);
+        }
+        finally {
+            setLoading(false);
+        }
 
 
     };

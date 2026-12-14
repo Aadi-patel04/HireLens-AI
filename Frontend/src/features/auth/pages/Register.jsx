@@ -1,14 +1,32 @@
 import "../auth.form.scss"
-
+import { useState } from "react";
 import { Link } from "react-router";
-
+import { useAuth } from "../hooks/useAuth.js";
+import { useNavigate } from "react-router-dom";
 const Register = () => {
 
-    const handleSubmit = (e) => {
+    const [username, setUsername] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    const navigate = useNavigate();
+    const{loading, handleRegister} = useAuth();
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        await handleRegister(username, email, password);
+
+        navigate("/");  // Navigate to home page after successful registration
+
         // Handle registration logic here
     }
 
+    if(loading){
+        return <main>
+            <h1>Loading</h1>
+            </main>
+    }
+    
     return (
         <main>
             <div className="form-container">
@@ -18,17 +36,30 @@ const Register = () => {
 
                     <div className="input-group">
                         <label htmlFor="username">Username</label>
-                        <input type="text" id="username" name="username" placeholder="Enter your username" />
+                        <input type="text" id="username" name="username" 
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                        placeholder="Enter your username" />
                     </div>
 
                     <div className="input-group">
                         <label htmlFor="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="Enter your email" />
+                        <input type="email" id="email" name="email" 
+                        value={email}
+                        onChange={(e)=>
+                            setEmail(e.target.value)
+                        }
+                        placeholder="Enter your email" />
                     </div>
 
                     <div className="input-group">
                         <label htmlFor="password">Password</label>
-                        <input type="password" id="password" name="password" placeholder="Enter your password" />
+                        <input type="password" id="password" name="password" 
+                        value={password}
+                        onChange={(e)=>
+                            setPassword(e.target.value)
+                        }
+                        placeholder="Enter your password" />
                     </div>
 
                     <button className="btn btn-primary" type="submit">Register</button>

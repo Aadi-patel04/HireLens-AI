@@ -2,12 +2,13 @@ import "../auth.form.scss"
 // import { useNavigate } from "react-router";
 import { Link } from "react-router";
 import { useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 
 const Login = () => {
 
-    const {loaing, handleLogin} = useAuth();
+    const navigate = useNavigate();
+    const {loading, handleLogin} = useAuth();
 
     const [email, setEmail] = useState("");
     const [username, setUsername] = useState("");
@@ -15,13 +16,16 @@ const Login = () => {
 
     const handleSubmit =  async (e) => {
         e.preventDefault();
-        handleLogin(email, password);
+
+        await handleLogin(email, password);
+        
+        navigate("/");  // NAvigate to home page after successful login
         // Handle login logic here
     }
 
-    if(loaing){
+    if(loading){
         return <main>
-            <h1 className="text-4xl">Loading</h1>
+            <h1>Loading</h1>
             </main>
     }
 
