@@ -1,8 +1,8 @@
-import "../auth.form.scss"
+import "../../../style/auth.form.scss";
 // import { useNavigate } from "react-router";
 import { Link } from "react-router";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
 
 const Login = () => {

@@ -1,8 +1,8 @@
-import "../auth.form.scss"
+import "../../../style/auth.form.scss";
 import { useState } from "react";
 import { Link } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 const Register = () => {
 
     const [username, setUsername] = useState("");
@@ -26,7 +26,7 @@ const Register = () => {
             <h1>Loading</h1>
             </main>
     }
-    
+
     return (
         <main>
             <div className="form-container">
