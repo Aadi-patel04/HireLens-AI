@@ -63,18 +63,23 @@ export const useAuth = () => {
 
     useEffect(() => {
 
-    const getAndSetUser = async () => {
+        const getAndSetUser = async () => {
 
-      const data = await getMe();
+            try {
 
-      setUser(data.user); 
-      setLoading(false);
-      
-    };
+                const data = await getMe();
+                setUser(data.user);
+            } catch (error) {
+                console.error("Error during getMe:", error);
+            } finally {
+                setLoading(false);
+            }
 
-    getAndSetUser();
+        };
 
-  }, []);
+        getAndSetUser();
+
+    }, []);
 
     return {
         user,
