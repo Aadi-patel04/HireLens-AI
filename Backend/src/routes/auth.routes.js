@@ -13,7 +13,7 @@ authRouter.post("/register",authController.userRegisterController);
 
 authRouter.post("/login",authController.userLoginController);
 
-authRouter.get("/logout",authController.userLogoutController);
+authRouter.post("/logout",authController.userLogoutController);
 
 authRouter.get("/get-me", authMiddleware.authUser,authController.getMeController);
 

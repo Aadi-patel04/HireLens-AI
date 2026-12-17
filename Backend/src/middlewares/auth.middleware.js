@@ -1,7 +1,8 @@
 const jwt = require('jsonwebtoken');
 const BlacklistToken = require('../models/blacklist.model');
 
-function authUser(req,res,next){
+async function authUser(req,res,next){
+
     const token = req.cookies.token;
 
     if(!token){
@@ -10,11 +11,19 @@ function authUser(req,res,next){
         })
     }
 
-    const isTokenBlacklisted = BlacklistToken.findOne({token}); 
+    try {
 
-    if(isTokenBlacklisted){
-        return res.status(401).json({
-            message:"token is blacklisted"
+        const isTokenBlacklisted = await BlacklistToken.findOne({token});
+
+        if(isTokenBlacklisted){
+            return res.status(401).json({
+                message:"token is blacklisted"
+            })
+        }
+        
+    } catch (error) {
+        return res.status(500).json({
+            message:"error occurred while checking token blacklist"
         })
     }
 
